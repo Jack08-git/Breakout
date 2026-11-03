@@ -3,7 +3,6 @@ using UnityEngine;
 public class BatBehaviour : MonoBehaviour
 {
     float speed = 5f;
-    int score = 0;
 
     void Start()
     {

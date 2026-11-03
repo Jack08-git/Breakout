@@ -7,45 +7,53 @@ public class BallBehaviour : MonoBehaviour
     float speed = 5f;
     Vector3 direction;
     bool isPlaying = true;
-   
+    private Rigidbody2D rb;
+
     void Start()
     {
-        direction = Vector3.down;
+        float launchAngle = UnityEngine.Random.Range(-20f, 20f);
+        Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.down;
+        rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (isPlaying)
         {
-            Vector3 position = transform.localPosition;
-            transform.localPosition += direction * speed * Time.deltaTime;
+            rb.linearVelocity = rb.linearVelocity.normalized * speed;
         }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (isPlaying)
+        if (!isPlaying) return;
+        
+        switch (collision.gameObject.name)
         {
-            switch (collision.gameObject.name)
-            {
-                case "Bat":
-                    ChangeDirection();
-                    break;
-                case "Lwall":
-                    ChangeDirection();
-                    break;
-                case "Rwall":
-                    ChangeDirection();
-                    break;
-            }
+            case "Bat":
+                ContactPoint2D contact = collision.GetContact(0);
+                float offset = contact.point.y - collision.transform.position.y;
+                float batHeight = collision.collider.bounds.size.y / 2f;
+                float normalizedOffset = offset / batHeight;
+                float xDir = (collision.gameObject.name == "Bat") ? 1f : -1f;
+                Vector2 newDir = new Vector2(xDir, normalizedOffset).normalized;
+                rb.linearVelocity = newDir * speed;
+                speed += 0.5f;
+                break;
+            case "Bot":
+                StopBall();
+                break;
         }
     }
 
-    void ChangeDirection()
+    void Awake()
     {
-        if (direction == Vector3.right)
-            direction = Vector3.left;
-        else
-            direction = Vector3.right;
-       }
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void StopBall()
+    {
+        isPlaying = false;
+        rb.linearVelocity = Vector3.zero;
+    }
 }
