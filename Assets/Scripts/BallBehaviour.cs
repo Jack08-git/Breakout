@@ -43,6 +43,11 @@ public class BallBehaviour : MonoBehaviour
             case "Bot":
                 StopBall();
                 break;
+            case "Brick":
+                ContactPoint2D contact = collision.GetContact(0);
+                Destroy(gameObject);
+                break;
+
         }
     }
 
