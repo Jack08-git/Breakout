@@ -1,17 +1,16 @@
 using UnityEngine;
 
 public class BrickBehaviour : MonoBehaviour
-{
-    void OnCollisionEnter2D(Collision2D collision)
     {
-        switch (collision.gameObject.name)
+        private void OnCollisionEnter2D(Collision2D collision)
         {
-            case "ball":
-                if (collision.gameObject.tag == "ball") ;
+            if (collision.gameObject.CompareTag("Ball"))
+            {
+                if (collision.gameObject.tag == "Brick")
                 {
                     Destroy(gameObject);
-                }
-                break;
+                }            
+            }
         }
     }
 }
