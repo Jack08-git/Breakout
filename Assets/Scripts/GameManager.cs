@@ -1,7 +1,7 @@
-
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -59,31 +59,46 @@ public class GameManager : MonoBehaviour
         GameObject livesObject = GameObject.Find("Lives");
         GameObject gameOverObject = GameObject.Find("GameOver");
         GameObject restartObject = GameObject.Find("RestartButton");
+        
+        if (scoreObject != null)
+        {
+            ScoreText = scoreObject.GetComponent<TextMeshProUGUI>();
+            ScoreText.text = "Score — " + score;
+        }
 
-        Debug.Log("Finding UI...");
+        if (livesObject != null)
+        {
+            LivesText = livesObject.GetComponent<TextMeshProUGUI>();
+            LivesText.text = "Lives — " + lives;
+        }
 
-        ScoreText = scoreObject != null ?
-            scoreObject.GetComponent<TextMeshProUGUI>() : null;
+        if (gameOverObject != null)
+        {
+            GameOverText = gameOverObject.GetComponent<TextMeshProUGUI>();
+            GameOverText.gameObject.SetActive(false);
+        }
 
-        LivesText = livesObject != null ?
-            livesObject.GetComponent<TextMeshProUGUI>() : null;
+        if (restartObject != null)
+        {
+            RestartButton = restartObject;
+            UnityEngine.UI.Button button = RestartButton.GetComponent<UnityEngine.UI.Button>();
+            if (button != null)
+            {
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(RestartGame);
+            }
+            RestartButton.SetActive(false);
+        }
+    }
 
-        GameOverText = gameOverObject != null ?
-            gameOverObject.GetComponent<TextMeshProUGUI>() : null;
-
-        RestartButton = restartObject;
+    public void IncreaseScore(int amount)
+    {
+        score += amount;
 
         if (ScoreText != null)
+        {
             ScoreText.text = "Score — " + score;
-
-        if (LivesText != null)
-            LivesText.text = "Lives — " + lives;
-
-        if (GameOverText != null)
-            GameOverText.gameObject.SetActive(false);
-
-        if (RestartButton != null)
-            RestartButton.SetActive(false);
+        }
     }
 
     public void BrickDestroyed()
@@ -100,6 +115,11 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
+        score = 0;
+        lives = 3;
+        level = 1;
+        ballSpeed = 5f;
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -113,18 +133,20 @@ public class GameManager : MonoBehaviour
         level++;
         ballSpeed += 1f;
 
-        RestartGame();
+        ResetGame();
     }
 
     public void GameOver()
     {
-        Debug.Log("GAME OVER!");
-
         if (GameOverText != null)
+        {
             GameOverText.gameObject.SetActive(true);
-
+        }
+        
         if (RestartButton != null)
+        {
             RestartButton.SetActive(true);
+        }
 
         Time.timeScale = 0f;
     }
@@ -134,17 +156,22 @@ public class GameManager : MonoBehaviour
         lives--;
 
         if (LivesText != null)
+        {
             LivesText.text = "Lives — " + lives;
+        }
 
         if (lives <= 0)
+        {
             GameOver();
+        }
     }
 
-    public void IncreaseScore()
-    {
-        score++;
+    public void ResetGame()
+    {    
+        {
+            Time.timeScale = 1f;
 
-        if (ScoreText != null)
-            ScoreText.text = "Score — " + score;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 }

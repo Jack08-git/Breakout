@@ -12,7 +12,7 @@ public class BrickBehaviour : MonoBehaviour
             GameManager.instance.BrickDestroyed();
             Destroy(gameObject);
 
-            GameManager.instance.IncreaseScore();
+            GameManager.instance.IncreaseScore(brickValue);
         }
     }
 }
