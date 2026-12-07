@@ -174,12 +174,29 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void AddExtraLife()
+    {
+        lives++;
+
+        Debug.Log("Extra Life! Lives: " + lives);
+    }
+
     public void ResetGame()
     {    
         {
             Time.timeScale = 1f;
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+    }
+
+    public void ActivatePowerUp(PowerUpType powerUpType)
+    {
+        switch (powerUpType)
+        {
+            case PowerUpType.ExtraLife:
+                AddExtraLife();
+             break;
         }
     }
 }
