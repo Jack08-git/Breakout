@@ -15,6 +15,8 @@ public class BrickSp : MonoBehaviour
 
     public float moveUp = 4f;
 
+    public int brickCount = 0;
+
     void Start()
     {
         CreateBricks();
@@ -40,7 +42,9 @@ public class BrickSp : MonoBehaviour
 
                 GameObject brick = Instantiate(brickPrefab, spawnPosition, Quaternion.identity);
                 brick.transform.localScale = new Vector3(brickWidth, brickHeight, 1f);
+                brickCount++;
             }
         }
+                GameManager.instance.SetBrickCount(brickCount);
     }
 }

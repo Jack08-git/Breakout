@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrickBehaviour
   brickPrefab: {fileID: 0}
+  brickValue: 100
 --- !u!61 &8676205251872163269
 BoxCollider2D:
   m_ObjectHideFlags: 0

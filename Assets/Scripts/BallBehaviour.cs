@@ -4,15 +4,19 @@ public class BallBehaviour : MonoBehaviour
 {
 
     public float size = 1.0f;
-    float speed = 5f;
+    float speed;
     Vector3 direction;
     bool isPlaying = true;
     private Rigidbody2D rb;
 
     void Start()
     {
+        speed = GameManager.instance.ballSpeed;
+
         float launchAngle = UnityEngine.Random.Range(-20f, 20f);
+
         Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.down;
+
         rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
     }
 
@@ -32,16 +36,26 @@ public class BallBehaviour : MonoBehaviour
         {
             case "Bat":
                 ContactPoint2D contact = collision.GetContact(0);
-                float offset = contact.point.y - collision.transform.position.y;
-                float batHeight = collision.collider.bounds.size.y / 2f;
-                float normalizedOffset = offset / batHeight;
-                float xDir = (collision.gameObject.name == "Bat") ? 1f : -1f;
-                Vector2 newDir = new Vector2(xDir, normalizedOffset).normalized;
+
+                float offset = contact.point.x - collision.transform.position.x;
+
+                float batWidth = collision.collider.bounds.size.x / 2f;
+
+                float normalizedOffset = offset / batWidth;
+
+                float xDir = normalizedOffset;
+
+                float yDir = 1f;
+
+                Vector2 newDir = new Vector2(xDir, yDir).normalized;
+
                 rb.linearVelocity = newDir * speed;
-                speed += 0.5f;
+
                 break;
+            
             case "Bot":
                 StopBall();
+                LoseLife();
                 break;
         }
     }
@@ -55,5 +69,17 @@ public class BallBehaviour : MonoBehaviour
     {
         isPlaying = false;
         rb.linearVelocity = Vector3.zero;
+    }
+
+    private void LoseLife()
+    {
+        StopBall();
+
+        GameManager.instance.LoseLife();
+
+        if (GameManager.instance.lives > 0)
+        {
+            transform.position = Vector3.zero;
+        }
     }
 }
