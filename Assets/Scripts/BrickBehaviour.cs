@@ -4,7 +4,12 @@ public class BrickBehaviour : MonoBehaviour
 {
     public GameObject brickPrefab;
     public int brickValue = 1;
-    public PowerUpSp powerUpSpawner;
+    private PowerUpSp powerUpSpawner;
+
+    private void Start()
+    {
+        powerUpSpawner = FindFirstObjectByType<PowerUpSp>();
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {

@@ -21,6 +21,9 @@ public class GameManager : MonoBehaviour
 
     public GameObject RestartButton;
 
+    public BatBehaviour batBehaviour;
+    public ShieldWallBehavior shieldwallbehavior;
+
     private void Awake()
     {
         if (instance == null)
@@ -177,6 +180,10 @@ public class GameManager : MonoBehaviour
     public void AddExtraLife()
     {
         lives++;
+         if (LivesText != null)
+        {
+            LivesText.text = "Lives — " + lives;
+        }
 
         Debug.Log("Extra Life! Lives: " + lives);
     }
@@ -196,7 +203,15 @@ public class GameManager : MonoBehaviour
         {
             case PowerUpType.ExtraLife:
                 AddExtraLife();
-             break;
+            break;
+
+            case PowerUpType.ReduceBat:
+                batBehaviour.ActivateReduceBat();
+            break;
+
+            case PowerUpType.Shield:
+                shieldwallbehavior.Activate();
+            break;
         }
     }
 }

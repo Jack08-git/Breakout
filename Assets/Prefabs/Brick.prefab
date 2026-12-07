@@ -106,8 +106,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68cc8fc2de216ed439473d8e5d0f8292, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrickBehaviour
-  brickPrefab: {fileID: 0}
+  brickPrefab: {fileID: 6582960265240635727}
   brickValue: 100
+  powerUpSpawner: {fileID: 0}
 --- !u!61 &8676205251872163269
 BoxCollider2D:
   m_ObjectHideFlags: 0

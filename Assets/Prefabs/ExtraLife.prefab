@@ -13,13 +13,13 @@ GameObject:
   - component: {fileID: 2931098671610976063}
   - component: {fileID: 658782089308411333}
   - component: {fileID: 2532320047617864926}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ExtraLife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &9192360822506996398
 Transform:
   m_ObjectHideFlags: 0
@@ -125,7 +125,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

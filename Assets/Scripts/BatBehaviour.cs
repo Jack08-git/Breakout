@@ -28,12 +28,12 @@ public class BatBehaviour : MonoBehaviour
 
     public void ActivateReduceBat()
     {
-        StopCoroutine(nameof(ReduceBatEffect));
+        StopCoroutine(nameof(ReduceBat));
 
-        StartCoroutine(ReduceBatEffect());
+        StartCoroutine(ReduceBat());
     }
 
-    IEnumerator ReduceBatEffect()
+    IEnumerator ReduceBat()
     {
         transform.localScale = new Vector3(originalScale.x * 0.6f,originalScale.y,originalScale.z);
 

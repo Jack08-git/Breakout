@@ -14,13 +14,13 @@ GameObject:
   - component: {fileID: 4383177118150931770}
   - component: {fileID: 2672080108397377570}
   - component: {fileID: 4722169759548527322}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Reduce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5374096985787440720
 Transform:
   m_ObjectHideFlags: 0
@@ -126,7 +126,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f0381fd5b34b64d8e4f04b8ffb0edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
-  type: 0
+  type: 2
   fallSpeed: 3
 --- !u!114 &4722169759548527322
 MonoBehaviour:
