@@ -275,7 +275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!50 &19188265
 Rigidbody2D:
   serializedVersion: 5
@@ -284,7 +284,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 19188264}
-  m_BodyType: 0
+  m_BodyType: 2
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -791,7 +791,7 @@ MonoBehaviour:
   - {fileID: 6848548930014491924, guid: 475655a4662205a40b3c1e5af689770e, type: 3}
   - {fileID: 2538823713579191306, guid: d89ecfb62f6079449a3932b619665716, type: 3}
   - {fileID: 4593874075997028179, guid: 12474c23e4e486f43b24c37131bafd13, type: 3}
-  spawnChance: 1
+  spawnChance: 0.25
 --- !u!4 &649976797
 Transform:
   m_ObjectHideFlags: 0
@@ -2576,10 +2576,10 @@ SceneRoots:
   - {fileID: 1669009576}
   - {fileID: 51556855}
   - {fileID: 1682859558}
+  - {fileID: 19188268}
   - {fileID: 443866092}
   - {fileID: 1323311089}
   - {fileID: 705489208}
   - {fileID: 649976797}
   - {fileID: 1926016053}
   - {fileID: 655125985}
-  - {fileID: 19188268}
