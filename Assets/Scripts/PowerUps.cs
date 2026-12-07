@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//array of power ups
 public enum PowerUpType
 {
     ExtraLife,
@@ -13,6 +14,7 @@ public class PowerUps : MonoBehaviour
 
     public float fallSpeed = 3f;
 
+    //mkaes power ups fall and destroies them at botton
     void Update()
     {
         transform.Translate(Vector2.down * fallSpeed * Time.deltaTime);
@@ -23,6 +25,7 @@ public class PowerUps : MonoBehaviour
         }
     }
 
+    //checks if power up has been collected and then activte and destroys it
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Bat"))

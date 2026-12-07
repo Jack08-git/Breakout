@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public BatBehaviour batBehaviour;
     public ShieldWallBehavior shieldwallbehavior;
 
+    //keeps game objects loaded after the scence reloads
     private void Awake()
     {
         if (instance == null)
@@ -50,13 +51,17 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         FindUI();
+        FindPowerUps();
     }
 
     private void Start()
     {
         FindUI();
+        FindPowerUps();
     }
 
+    //keeps and loads UI elements when needed
+    //Updates UI
     private void FindUI()
     {
         GameObject scoreObject = GameObject.Find("Score");
@@ -112,6 +117,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //keeps track of how many bricks are left and load nect level when there is none left
     public void BrickDestroyed()
     {
         bricksRemaining--;
@@ -122,6 +128,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //Resets all elements back to there original values
     public void RestartGame()
     {
         Time.timeScale = 1f;
@@ -139,6 +146,7 @@ public class GameManager : MonoBehaviour
         bricksRemaining = amount;
     }
 
+    //increses the ball speed on new level
     public void NextLevel()
     {
         level++;
@@ -147,6 +155,7 @@ public class GameManager : MonoBehaviour
         ResetGame();
     }
 
+    //displayes game over and restart button when needed
     public void GameOver()
     {
         if (GameOverText != null)
@@ -162,6 +171,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    //removes lives and calls game over when player has 0 lives
     public void LoseLife()
     {
         lives--;
@@ -185,18 +195,19 @@ public class GameManager : MonoBehaviour
             LivesText.text = "Lives — " + lives;
         }
 
-        Debug.Log("Extra Life! Lives: " + lives);
+        Debug.Log("Extra Life! Lives");
     }
 
+    //reloads game without reseting ball speed, score etc
     public void ResetGame()
     {    
         {
             Time.timeScale = 1f;
-
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
+    //calls power ups and activtes them when collected
     public void ActivatePowerUp(PowerUpType powerUpType)
     {
         switch (powerUpType)
@@ -213,5 +224,11 @@ public class GameManager : MonoBehaviour
                 shieldwallbehavior.Activate();
             break;
         }
+    }
+
+    private void FindPowerUps()
+    {
+        shieldwallbehavior = FindFirstObjectByType<ShieldWallBehavior>(FindObjectsInactive.Include);
+        batBehaviour = FindFirstObjectByType<BatBehaviour>();
     }
 }

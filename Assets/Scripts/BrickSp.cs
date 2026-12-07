@@ -22,6 +22,7 @@ public class BrickSp : MonoBehaviour
         CreateBricks();
     }
 
+    //spawns grid of bricks that are changeable in inspector(rows/colums etc)
     void CreateBricks()
     {
         float X = spacingX;

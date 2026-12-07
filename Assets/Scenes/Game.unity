@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 259, y: 134}
+  m_AnchoredPosition: {x: 327, y: 134}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1218582
@@ -787,11 +787,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a5a40bb38078664f8c6879a1858cded, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSp
-  powerUpPrefabs:
-  - {fileID: 6848548930014491924, guid: 475655a4662205a40b3c1e5af689770e, type: 3}
-  - {fileID: 2538823713579191306, guid: d89ecfb62f6079449a3932b619665716, type: 3}
-  - {fileID: 4593874075997028179, guid: 12474c23e4e486f43b24c37131bafd13, type: 3}
-  spawnChance: 0.25
+  powerUps:
+  - prefab: {fileID: 6848548930014491924, guid: 475655a4662205a40b3c1e5af689770e, type: 3}
+    spawnChance: 0.05
+  - prefab: {fileID: 2538823713579191306, guid: d89ecfb62f6079449a3932b619665716, type: 3}
+    spawnChance: 0.2
+  - prefab: {fileID: 4593874075997028179, guid: 12474c23e4e486f43b24c37131bafd13, type: 3}
+    spawnChance: 0.2
 --- !u!4 &649976797
 Transform:
   m_ObjectHideFlags: 0
@@ -1786,7 +1788,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4582405921551205342, guid: 3a4783dad7682d540a74803788b8fc0d, type: 3}
+  m_Sprite: {fileID: 8828270710777343304, guid: e950657e1c72e4e47aa129a8dbf78b2a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1850,7 +1852,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.17}
+    oldSize: {x: 1, y: 0.25}
     newSize: {x: 22.341818, y: 0.11999999}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

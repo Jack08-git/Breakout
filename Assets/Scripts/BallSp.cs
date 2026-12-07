@@ -42,6 +42,5 @@ public class BallSpawnerBehaviour : MonoBehaviour
                 return;
             }
         }
-        Debug.Log("Array is full! No more balls.");
     }
 }

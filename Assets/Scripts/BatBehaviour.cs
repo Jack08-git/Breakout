@@ -26,19 +26,18 @@ public class BatBehaviour : MonoBehaviour
         }
     }
 
+    //stopes currently running ReduceBat Routine and starts it again
     public void ActivateReduceBat()
     {
         StopCoroutine(nameof(ReduceBat));
-
         StartCoroutine(ReduceBat());
     }
 
+    //changes the size of the bat
     IEnumerator ReduceBat()
     {
-        transform.localScale = new Vector3(originalScale.x * 0.6f,originalScale.y,originalScale.z);
-
+        transform.localScale = new Vector3(originalScale.x * 0.4f,originalScale.y,originalScale.z);
         yield return new WaitForSeconds(10f);
-
         transform.localScale = originalScale;
     }
 }
