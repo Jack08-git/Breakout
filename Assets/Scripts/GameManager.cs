@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI ScoreText;
     public TextMeshProUGUI LivesText;
     public TextMeshProUGUI GameOverText;
+    public TextMeshProUGUI LevelText;
 
     public int level = 1;
     public float ballSpeed = 5f;
@@ -59,6 +60,7 @@ public class GameManager : MonoBehaviour
         GameObject livesObject = GameObject.Find("Lives");
         GameObject gameOverObject = GameObject.Find("GameOver");
         GameObject restartObject = GameObject.Find("RestartButton");
+        GameObject levelObject = GameObject.Find("Level");
         
         if (scoreObject != null)
         {
@@ -76,6 +78,12 @@ public class GameManager : MonoBehaviour
         {
             GameOverText = gameOverObject.GetComponent<TextMeshProUGUI>();
             GameOverText.gameObject.SetActive(false);
+        }
+
+        if (levelObject !=null)
+        {
+            LevelText = levelObject.GetComponent<TextMeshProUGUI>();
+            LevelText.text = "Level - " + level;
         }
 
         if (restartObject != null)
